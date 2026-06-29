@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe AI Agent</title>
+    <!-- Google Fonts for futuristic cyberpunk aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Title & Subtitle -->
+        <header>
+            <h1 class="glitch-title" data-text="TIC-TAC-TOE">TIC-TAC-TOE</h1>
+            <p class="subtitle">VS UNBEATABLE MINIMAX AI</p>
+        </header>
+
+        <!-- Configuration Bar -->
+        <div class="glass-panel config-panel">
+            <div class="config-group">
+                <label for="difficulty">DIFFICULTY</label>
+                <div class="select-wrapper">
+                    <select id="difficulty" class="custom-select">
+                        <option value="easy">Easy (Random)</option>
+                        <option value="medium">Medium (Balanced)</option>
+                        <option value="unbeatable" selected>Unbeatable (AI)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="config-group">
+                <label>PLAY AS</label>
+                <div class="symbol-toggle-group">
+                    <button type="button" class="toggle-btn active" id="choose-x">X</button>
+                    <button type="button" class="toggle-btn" id="choose-o">O</button>
+                </div>
+            </div>
+            
+            <div class="config-group reset-group">
+                <button id="reset-scores-btn" class="icon-btn" title="Reset Scoreboard">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scoreboard -->
+        <div class="scoreboard">
+            <div class="score-card glass-panel" id="player-score-card">
+                <span class="score-label">YOU (X)</span>
+                <span class="score-value" id="player-score">0</span>
+            </div>
+            <div class="score-card glass-panel" id="tie-score-card">
+                <span class="score-label">TIES</span>
+                <span class="score-value" id="tie-score">0</span>
+            </div>
+            <div class="score-card glass-panel" id="ai-score-card">
+                <span class="score-label">AI (O)</span>
+                <span class="score-value" id="ai-score">0</span>
+            </div>
+        </div>
+
+        <!-- Active Turn Status -->
+        <div class="turn-status-container">
+            <div class="turn-status" id="turn-display">
+                YOUR TURN
+            </div>
+            <div class="turn-bar-container">
+                <div class="turn-bar" id="turn-bar"></div>
+            </div>
+        </div>
+
+        <!-- Game Board Grid -->
+        <main class="board-container">
+            <div class="board glass-panel" id="board">
+                <button class="cell" data-index="0" aria-label="Cell 1"></button>
+                <button class="cell" data-index="1" aria-label="Cell 2"></button>
+                <button class="cell" data-index="2" aria-label="Cell 3"></button>
+                <button class="cell" data-index="3" aria-label="Cell 4"></button>
+                <button class="cell" data-index="4" aria-label="Cell 5"></button>
+                <button class="cell" data-index="5" aria-label="Cell 6"></button>
+                <button class="cell" data-index="6" aria-label="Cell 7"></button>
+                <button class="cell" data-index="7" aria-label="Cell 8"></button>
+                <button class="cell" data-index="8" aria-label="Cell 9"></button>
+                
+                <!-- Winning line SVG overlay -->
+                <svg class="win-line-svg" viewBox="0 0 300 300">
+                    <line id="winning-line" x1="0" y1="0" x2="0" y2="0" />
+                </svg>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <button id="quick-restart-btn" class="primary-btn">RESTART GAME</button>
+        </footer>
+    </div>
+
+    <!-- Game Over Modal Overlay -->
+    <div class="modal-overlay" id="game-over-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-icon-container" id="modal-icon">
+                <!-- Injected via JavaScript based on outcome -->
+            </div>
+            <h2 id="result-title">YOU WIN!</h2>
+            <p id="result-subtitle">Simply unbeatable.</p>
+            <div class="modal-actions">
+                <button id="modal-restart-btn" class="primary-btn pulse-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic Script -->
+    <script src="script.js"></script>
+</body>
+</html>
